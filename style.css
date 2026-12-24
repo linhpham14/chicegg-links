@@ -1,0 +1,214 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap');
+
+/* Brand colours */
+:root {
+    --cream: #FFFBE4;
+    --yellow: #FFCE00;
+    --bright-blue: #075AFF;
+    --dark-blue: #002559;
+    --animation-speed: 0.567s;
+}
+
+/* Page background */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bright-blue);
+    overflow: hidden;
+}
+
+/* Responsive canvas */
+.ce-frame {
+    position: relative;
+    width: min(100vw, 46.137339dvh);
+    aspect-ratio: 430 / 932;
+    margin: auto;
+    container-type: inline-size;
+}
+
+/* Main illustration */
+.ce-frame .ce-illustration {
+    position: absolute;
+    top: 6.24%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 77.56%;
+    height: 35.36%;
+
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* CHIC EGG title */
+.ce-frame .ce-title {
+    position: absolute;
+    top: 43.38%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+
+    font-family: 'Smashing', sans-serif;
+    font-weight: 500;
+    font-size: 11.16cqw;
+    line-height: 1.043;
+    white-space: nowrap;
+
+    background: radial-gradient(
+        ellipse at center,
+        #f1c718 10%,
+        #f5d44b 23%,
+        #f8e17e 36%,
+        #fffbe4 61%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle */
+.ce-frame .ce-subtitle {
+    position: absolute;
+    top: 49.33%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+
+    font-family: 'Chelsea Market', cursive;
+    font-size: 4.651cqw;
+    line-height: 1.043;
+    color: var(--cream);
+    white-space: nowrap;
+}
+
+/* Button group */
+.ce-links {
+    position: absolute;
+    top: 61.059%;
+    left: 12.037%;
+    width: 75.927%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5.798cqw;
+}
+
+/* ================================= */
+/* BUTTONS                           */
+/* ================================= */
+
+.ce-frame .ce-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 16.29cqw;
+    border-radius: 100cqw;
+
+    background: var(--cream);
+    color: var(--bright-blue);
+
+    font-family: 'Chelsea Market', cursive;
+    font-size: 4.651cqw;
+    text-decoration: none;
+
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+
+    box-shadow: none;
+    opacity: 1;
+
+    transition: color var(--animation-speed) ease-in-out;
+}
+
+/* Button text */
+.ce-button span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Sliding yellow circle */
+.ce-button::before {
+    content: "";
+    position: absolute;
+
+    left: 3.66cqw;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 10.49cqw;
+    height: 10.49cqw;
+    border-radius: 50%;
+
+    background-color: var(--yellow);
+    filter: blur(0.7cqw);
+
+    z-index: 2;
+    pointer-events: none;
+
+    transition:
+        left var(--animation-speed) ease-in-out,
+        background-color var(--animation-speed) ease-in-out;
+}
+
+/* Expanding yellow background */
+.ce-button::after {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+
+    background-color: var(--yellow);
+    border-radius: 100cqw;
+
+    z-index: -1;
+    pointer-events: none;
+
+    transition: width var(--animation-speed) ease-in-out;
+}
+
+/* ================================= */
+/* HOVER ANIMATION                   */
+/* ================================= */
+
+/* Text changes to dark blue */
+.ce-frame .ce-button:hover,
+.ce-frame .ce-button:focus-visible {
+    color: var(--dark-blue);
+
+    opacity: 1;
+    filter: none;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Circle moves right and turns cream */
+.ce-button:hover::before,
+.ce-button:focus-visible::before {
+    left: calc(100% - 14.15cqw);
+    background-color: var(--cream);
+}
+
+/* Yellow background expands */
+.ce-button:hover::after,
+.ce-button:focus-visible::after {
+    width: 100%;
+}
+
+/* Prevent resizing or darkening on click */
+.ce-frame .ce-button:active {
+    transform: none;
+    opacity: 1;
+    filter: none;
+    box-shadow: none;
+}
