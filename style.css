@@ -1,5 +1,12 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap');
+@font-face {
+    font-family: 'Smashing';
+    src: url('Smashing-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
 
 /* Brand colours */
 :root {
